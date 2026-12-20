@@ -1,0 +1,22 @@
+# Node & Vite
+node_modules/
+dist/
+.env
+.env.local
+data/
+
+# Java & Maven
+backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# VS Code & IDE
+.vscode/
+.idea/
+*.iml
+
+# OS Files
+.DS_Store
+Thumbs.db

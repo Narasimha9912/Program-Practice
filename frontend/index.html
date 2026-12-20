@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programming Practice Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <button class="brand" data-page="home">Programming Practice</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="practice">Practice</button>
+        <button class="nav-link" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" data-page="about">About</button>
+      </nav>
+      <button class="btn btn-primary" data-page="practice">Start Practicing</button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <!-- Home View -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Java 21 · Spring Boot · JDBC · MySQL</p>
+          <h1>Programming Practice Platform</h1>
+          <p class="lead">
+            Practice structured Java questions across 9 core programming topics with sample input/output,
+            hints, clean reference solutions, and real MySQL progress tracking.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-page="practice">Start Practicing</button>
+            <button class="btn btn-link" data-page="dashboard">View Dashboard</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Programming Topics</h2>
+        <p>Select a category to start solving Easy, Medium, and Hard problems.</p>
+      </div>
+      <div id="home-categories" class="card-grid"></div>
+    </section>
+
+    <!-- Practice View -->
+    <section id="view-practice" class="view hidden">
+      <div class="view-header">
+        <div>
+          <h1>Practice Questions</h1>
+          <p id="practice-count" class="muted">Loading questions...</p>
+        </div>
+        <button id="btn-open-create" class="btn btn-primary">+ Add Question</button>
+      </div>
+
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="Search questions by name..." />
+        <select id="category-filter" aria-label="Filter by category">
+          <option value="0">All Categories</option>
+        </select>
+        <select id="difficulty-filter" aria-label="Filter by difficulty">
+          <option value="All">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+        <select id="status-filter" aria-label="Filter by status">
+          <option value="all">All Status</option>
+          <option value="remaining">Remaining</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+
+      <div class="workspace">
+        <div id="question-list" class="question-list"></div>
+        <article id="question-detail" class="question-detail"></article>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="view-dashboard" class="view hidden">
+      <div class="view-header">
+        <div>
+          <h1>Progress Dashboard</h1>
+          <p class="muted">Real-time completion metrics stored in MySQL.</p>
+        </div>
+        <button id="btn-reset-progress" class="btn btn-outline">Reset Progress</button>
+      </div>
+      <div id="dashboard-kpis" class="kpi-grid"></div>
+      <div class="dashboard-card">
+        <h2>Progress by Category</h2>
+        <div id="dashboard-categories" class="progress-list"></div>
+      </div>
+    </section>
+
+    <!-- About View -->
+    <section id="view-about" class="view hidden">
+      <h1>About Programming Practice Platform</h1>
+      <p class="lead">
+        A beginner-friendly Java 21 full-stack web application built with HTML, CSS, JavaScript,
+        Spring Boot, JDBC, Maven, and MySQL.
+      </p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Frontend</h3>
+          <p>Responsive blue-and-white HTML, CSS, and JavaScript interface consuming REST APIs via Fetch.</p>
+        </div>
+        <div class="info-card">
+          <h3>Backend</h3>
+          <p>Java 21 Spring Boot REST API with Controller, Service, DAO (JDBC), and Model packages.</p>
+        </div>
+        <div class="info-card">
+          <h3>Database</h3>
+          <p>MySQL database <code>programming_practice</code> with <code>categories</code>, <code>questions</code>, <code>users</code>, and <code>progress</code> tables.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create / Edit Modal -->
+  <div id="question-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Question</h2>
+        <button id="btn-close-modal" class="btn-icon" aria-label="Close">×</button>
+      </div>
+      <form id="question-form" class="modal-body">
+        <input type="hidden" id="form-id" />
+        <label>Title <input id="form-title" required /></label>
+        <div class="form-row">
+          <label>Category <select id="form-category" required></select></label>
+          <label>Difficulty
+            <select id="form-difficulty" required>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </label>
+        </div>
+        <label>Description <textarea id="form-description" rows="3" required></textarea></label>
+        <div class="form-row">
+          <label>Sample Input <textarea id="form-input" rows="2"></textarea></label>
+          <label>Sample Output <textarea id="form-output" rows="2"></textarea></label>
+        </div>
+        <label>Hint <input id="form-hint" /></label>
+        <label>Java 21 Solution <textarea id="form-solution" rows="6" class="mono" required></textarea></label>
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-modal" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">Programming Practice Platform · Java 21 + Spring Boot + MySQL</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

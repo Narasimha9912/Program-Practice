@@ -1,0 +1,6 @@
+{
+  "name": "Programming Practice Platform",
+  "description": "A modern Java programming practice platform with 9 categories, 36+ curated questions, progress tracking dashboard, full CRUD management, and complete Java 21 Spring Boot + JDBC + MySQL source code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
